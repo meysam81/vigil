@@ -1,4 +1,4 @@
-FROM golang:1.26 AS mod
+FROM golang:1.26@sha256:dd1390438221f8eeb6ac8d2c298a22a55a7212a09d2e66bee100f6103e036d62 AS mod
 
 WORKDIR /app
 
@@ -8,7 +8,7 @@ RUN --mount=type=bind,source=go.mod,target=go.mod \
     go mod download
 
 
-FROM golang:1.26 AS builder
+FROM golang:1.26@sha256:dd1390438221f8eeb6ac8d2c298a22a55a7212a09d2e66bee100f6103e036d62 AS builder
 
 ARG VERSION=dev
 ARG COMMIT=none
