@@ -9,7 +9,7 @@ require (
 	github.com/goccy/go-json v0.12.0
 	github.com/meysam81/x v1.13.0
 	github.com/redis/go-redis/v9 v9.24.0
-	github.com/rs/zerolog v1.34.0
+	github.com/rs/zerolog v1.35.1
 	github.com/tidwall/gjson v1.20.6
 	github.com/urfave/cli/v3 v3.14.0
 	golang.org/x/sync v0.25.0
