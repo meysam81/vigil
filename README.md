@@ -159,8 +159,8 @@ client address, and the rate limiter keeps a counter per client in the same Redi
   answers `429` with `Retry-After`; every response carries `X-Ratelimit-Total` and
   `X-Ratelimit-Remaining`. The client is the first address in `X-Forwarded-For`, or `X-Real-Ip`,
   so run vigil behind a reverse proxy that sets one of them and drops whatever the client sent.
-- `ghcr.io/meysam81/vigil:latest` is built from `main` on every push. In production, pin a
-  release: `ghcr.io/meysam81/vigil:v0.3.0`.
+- `ghcr.io/meysam81/vigil:latest` is the newest CI build, not the newest release. In production,
+  pin a release: `ghcr.io/meysam81/vigil:v0.3.0`.
 - Prefer a binary? Every [release](https://github.com/meysam81/vigil/releases) has archives for
   Linux, macOS and Windows.
 
