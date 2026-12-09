@@ -1,7 +1,7 @@
 <h1 align="center">vigil</h1>
 
 <p align="center">
-  <strong>Collects Content Security Policy violation reports and sends one daily digest<br>to Slack or Discord, instead of leaving you with a flood of raw POSTs.</strong>
+  <strong>Collects Content Security Policy violation reports and sends one daily digest to Slack or Discord, instead of leaving you with a flood of raw POSTs.</strong>
 </p>
 
 <p align="center">
@@ -113,8 +113,8 @@ With neither set, vigil only collects.
 - It covers everything since the last digest that was delivered, so a day that failed to send is
   not lost: the next one includes it.
 - A day with no violations sends nothing.
-- A failed delivery is retried up to 5 times, 3 to 20 seconds apart. If Slack succeeds and Discord
-  does not, only Discord is tried again the next day.
+- A failed delivery is retried up to 5 times, 3 to 20 seconds apart, before vigil gives up until
+  the next day.
 
 ## Configuration
 
@@ -160,7 +160,7 @@ client address, and the rate limiter keeps a counter per client in the same Redi
   `X-Ratelimit-Remaining`. The client is the first address in `X-Forwarded-For`, or `X-Real-Ip`,
   so run vigil behind a reverse proxy that sets one of them and drops whatever the client sent.
 - `ghcr.io/meysam81/vigil:latest` is the newest CI build, not the newest release. In production,
-  pin a release: `ghcr.io/meysam81/vigil:v0.3.0`.
+  pin a release: `ghcr.io/meysam81/vigil:v<version>`.
 - Prefer a binary? Every [release](https://github.com/meysam81/vigil/releases) has archives for
   Linux, macOS and Windows.
 
@@ -171,7 +171,7 @@ signed with [cosign](https://docs.sigstore.dev/cosign/system_config/installation
 long-lived key:
 
 ```sh
-cosign verify ghcr.io/meysam81/vigil:v0.3.0 \
+cosign verify ghcr.io/meysam81/vigil:v<version> \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
   --certificate-identity https://github.com/meysam81/vigil/.github/workflows/ci.yml@refs/heads/main
 ```
