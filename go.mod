@@ -10,7 +10,7 @@ require (
 	github.com/meysam81/x v1.13.0
 	github.com/redis/go-redis/v9 v9.18.0
 	github.com/rs/zerolog v1.34.0
-	github.com/tidwall/gjson v1.18.0
+	github.com/tidwall/gjson v1.20.6
 	github.com/urfave/cli/v3 v3.14.0
 	golang.org/x/sync v0.20.0
 )
@@ -28,7 +28,7 @@ require (
 	github.com/prometheus/common v0.67.5 // indirect
 	github.com/prometheus/procfs v0.20.1 // indirect
 	github.com/tidwall/match v1.2.0 // indirect
-	github.com/tidwall/pretty v1.2.1 // indirect
+	github.com/tidwall/pretty v1.3.0 // indirect
 	go.uber.org/atomic v1.11.0 // indirect
 	go.yaml.in/yaml/v2 v2.4.4 // indirect
 	golang.org/x/sys v0.44.0 // indirect
